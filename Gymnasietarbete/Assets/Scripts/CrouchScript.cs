@@ -2,9 +2,14 @@ using UnityEngine;
 
 public class CrouchScript : MonoBehaviour
 {
+    [Header("Bas")]
     [SerializeField] private float crouchHeightMultiplier = 0.5f;
     [SerializeField] private BoxCollider2D col;
     [SerializeField] private SpriteRenderer spriteRenderer;
+
+    [Header("Förbättrad crouch (aktiveras bara i scen 0)")]
+    public bool enhancedCrouch = false;
+    [SerializeField] private LayerMask ceilingLayer = 64; // lager 6 = Ground
 
     private Vector2 originalColliderSize;
     private Vector2 originalColliderOffset;
@@ -15,7 +20,6 @@ public class CrouchScript : MonoBehaviour
 
     private void Start()
     {
-        // Automatically grab components on this same GameObject if not assigned in Inspector
         if (col == null)
             col = GetComponent<BoxCollider2D>();
 
@@ -31,18 +35,27 @@ public class CrouchScript : MonoBehaviour
         originalPlayerScale = transform.localScale;
 
         if (spriteRenderer != null)
-        {
             originalSpriteSize = spriteRenderer.size;
-        }
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.LeftControl))
+        if (!enhancedCrouch)
+        {
+            if (Input.GetKeyDown(KeyCode.LeftControl))
+                Crouch();
+            else if (Input.GetKeyUp(KeyCode.LeftControl))
+                StandUp();
+
+            return;
+        }
+
+        // Håll inne Ctrl för att croucha. Res dig bara när det finns plats ovanför.
+        if (Input.GetKey(KeyCode.LeftControl))
         {
             Crouch();
         }
-        else if (Input.GetKeyUp(KeyCode.LeftControl))
+        else if (isCrouching)
         {
             StandUp();
         }
@@ -53,7 +66,6 @@ public class CrouchScript : MonoBehaviour
         if (isCrouching) return;
         isCrouching = true;
 
-        // 1. Resize BoxCollider2D
         if (col != null)
         {
             float newHeight = originalColliderSize.y * crouchHeightMultiplier;
@@ -63,15 +75,15 @@ public class CrouchScript : MonoBehaviour
             col.offset = new Vector2(originalColliderOffset.x, originalColliderOffset.y - (heightDelta / 2f));
         }
 
-        // 2. Scale Sprite Visuals
+        // I förbättrat läge byter PlayerAnimator sprite istället - vi skalar inte spelaren
+        if (enhancedCrouch) return;
+
         if (spriteRenderer != null && spriteRenderer.drawMode != SpriteDrawMode.Simple)
         {
-            // If Draw Mode is Sliced/Tiled, scale size directly without affecting child GameObjects
             spriteRenderer.size = new Vector2(originalSpriteSize.x, originalSpriteSize.y * crouchHeightMultiplier);
         }
         else
         {
-            // Fallback: Scale Player Transform Y-axis
             transform.localScale = new Vector3(
                 originalPlayerScale.x,
                 originalPlayerScale.y * crouchHeightMultiplier,
@@ -83,16 +95,20 @@ public class CrouchScript : MonoBehaviour
     private void StandUp()
     {
         if (!isCrouching) return;
+
+        if (enhancedCrouch && !CanStandUp())
+            return;
+
         isCrouching = false;
 
-        // 1. Restore BoxCollider2D
         if (col != null)
         {
             col.size = originalColliderSize;
             col.offset = originalColliderOffset;
         }
 
-        // 2. Restore Sprite Visuals
+        if (enhancedCrouch) return;
+
         if (spriteRenderer != null && spriteRenderer.drawMode != SpriteDrawMode.Simple)
         {
             spriteRenderer.size = originalSpriteSize;
@@ -101,5 +117,21 @@ public class CrouchScript : MonoBehaviour
         {
             transform.localScale = originalPlayerScale;
         }
+    }
+
+    /// <summary>Kontrollerar om det finns plats att resa sig (inget i vägen ovanför huvudet).</summary>
+    private bool CanStandUp()
+    {
+        if (col == null) return true;
+
+        float scaleY = Mathf.Abs(transform.lossyScale.y);
+        float extraHeight = (originalColliderSize.y - col.size.y) * scaleY;
+        if (extraHeight <= 0.001f) return true;
+
+        Bounds bounds = col.bounds;
+        Vector2 center = new Vector2(bounds.center.x, bounds.max.y + extraHeight * 0.5f);
+        Vector2 size = new Vector2(bounds.size.x * 0.9f, extraHeight * 0.9f);
+
+        return Physics2D.OverlapBox(center, size, 0f, ceilingLayer) == null;
     }
 }

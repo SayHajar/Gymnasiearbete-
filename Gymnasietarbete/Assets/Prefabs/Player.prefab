@@ -185,6 +185,7 @@ GameObject:
   - component: {fileID: 853062537969570330}
   - component: {fileID: 5911858076649591701}
   - component: {fileID: 8466243118110605890}
+  - component: {fileID: 2468013579246801357}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -201,7 +202,7 @@ Transform:
   m_GameObject: {fileID: 4346968658862651385}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.91, y: 0.871, z: 0}
+  m_LocalPosition: {x: 14.3341, y: -9.64, z: 0}
   m_LocalScale: {x: 0.7904599, y: 1.0314231, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -279,7 +280,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
@@ -303,6 +304,15 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   crouchscript: {fileID: 5911858076649591701}
+  enhancedMovement: 1
+  acceleration: 70
+  deceleration: 90
+  airAcceleration: 40
+  airDeceleration: 25
+  coyoteTime: 0.1
+  jumpBufferTime: 0.12
+  jumpCutMultiplier: 0.45
+  crouchSpeedMultiplier: 0.45
 --- !u!114 &-6175465819629350116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318,6 +328,8 @@ MonoBehaviour:
   slots:
   - item: {fileID: 11400000, guid: 525de3d0be01fc74d8ce088cd28871ba, type: 2}
     amount: 1
+  - item: {fileID: 11400000, guid: 5e9b7d3f1a2c4e6b8d0f2a4c6e8b1d3f, type: 2}
+    amount: 2
 --- !u!114 &1111111111111111111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -358,6 +370,10 @@ MonoBehaviour:
   crouchHeightMultiplier: 0.5
   col: {fileID: 7192378119041331114}
   spriteRenderer: {fileID: 8466243118110605890}
+  enhancedCrouch: 1
+  ceilingLayer:
+    serializedVersion: 2
+    m_Bits: 64
   isCrouching: 0
 --- !u!212 &8466243118110605890
 SpriteRenderer:
@@ -408,7 +424,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8741655638383978464, guid: 0d057c60474ca4e44a49bbdfef349308, type: 3}
+  m_Sprite: {fileID: 8140000000000000001, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -535,3 +551,37 @@ MonoBehaviour:
           m_Image: {fileID: 2800000, guid: 6eaa9958d83ec43499e946a21edba283, type: 3}
           m_Tooltip: 
           m_TextWithWhitespace: "Spot\u200B"
+--- !u!114 &2468013579246801357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4346968658862651385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a8c2d6f0b135798c1d3e5f7a9b2c40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  idle:
+  - {fileID: 8140000000000000001, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  - {fileID: 8140000000000000002, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  walk:
+  - {fileID: 8140000000000000003, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  - {fileID: 8140000000000000004, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  - {fileID: 8140000000000000005, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  - {fileID: 8140000000000000006, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  crouchIdle:
+  - {fileID: 8140000000000000007, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  - {fileID: 8140000000000000008, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  crouchWalk:
+  - {fileID: 8140000000000000009, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  - {fileID: 8140000000000000010, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  jump:
+  - {fileID: 8140000000000000011, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  fall:
+  - {fileID: 8140000000000000012, guid: d7f1a3c5e9b2048a6c1e3f5b7d9a0c2e, type: 3}
+  idleFps: 3
+  walkFps: 10
+  crouchWalkFps: 7
+

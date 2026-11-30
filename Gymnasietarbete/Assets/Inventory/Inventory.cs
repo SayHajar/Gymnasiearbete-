@@ -16,8 +16,23 @@ public class Inventory : MonoBehaviour
     }
 
 
+    private void Start()
+    {
+        // Saker som redan ligger i inventoryt (t.ex. facklan) ska vara "equipped"
+        foreach (var slot in slots)
+            if (slot != null && slot.item != null)
+                slot.item.OnEquip(gameObject);
+    }
+
+    public bool HasItem(ItemDefinition itemDef)
+    {
+        return slots.Exists(s => s.item == itemDef);
+    }
+
     public void AddItem(ItemDefinition itemDef, int amount = 1)
     {
+        var hadBefore = HasItem(itemDef);
+
         if (itemDef.isStackable)
         {
             var slot = slots.Find(s => s.item == itemDef);
@@ -32,6 +47,9 @@ public class Inventory : MonoBehaviour
                 slots.Add(new InventorySlot(itemDef, 1));
         }
 
+        if (!hadBefore && HasItem(itemDef))
+            itemDef.OnEquip(gameObject);
+
         OnInventoryChanged?.Invoke();
         Debug.Log($"Item added to inventory: {itemDef.Name}");
     }
@@ -44,6 +62,11 @@ public class Inventory : MonoBehaviour
             slot.amount -= amount;
             if (slot.amount <= 0)
                 slots.Remove(slot);
+
+            // Försvann helt ur inventoryt -> unequip (t.ex. facklan släcker ljuset)
+            if (!HasItem(itemDef))
+                itemDef.OnUnequip(gameObject);
+
             OnInventoryChanged?.Invoke();
         }
     }
