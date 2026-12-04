@@ -7,7 +7,7 @@ public class ItemWorldObj : MonoBehaviour
     // storkleken på trigger col så att man kan alltid plocka upp
     // den adapterar till sprite-n
     private const float TriggerScaleFactor = 1.3f;
-    private const float PickupCooldown = 0.5f; // palla inte med mer sizing shit så cooldown ig
+    private const float PickupCooldown = 0.5f; // palla inte med mer sizing shit så cooldown ig 
 
     [SerializeField] private int amount;
     private TextMeshPro amountTxt;
@@ -160,5 +160,15 @@ public class ItemWorldObj : MonoBehaviour
             DestroySelf();
         }
 
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Bridge"))
+        {
+            if (collision.transform.childCount > 0)
+            {
+                collision.transform.GetChild(0).gameObject.SetActive(true);
+            }
+        }
     }
 }
