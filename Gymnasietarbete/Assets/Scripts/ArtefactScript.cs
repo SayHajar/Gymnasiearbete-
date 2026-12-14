@@ -11,7 +11,7 @@ public class ArtefactScript : MonoBehaviour
 
     private bool taken = false;
 
-    private void OnCollisionEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (taken || !other.CompareTag("Player")) return;
 

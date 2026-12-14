@@ -28,6 +28,7 @@ public class TempleEscapeManager : MonoBehaviour
     private bool escaping = false;
     private bool escaped = false;
     private Vector3 originalCamLocalPos;
+    public PlayerMovement player;
 
     private void Start()
     {
@@ -120,6 +121,7 @@ public class TempleEscapeManager : MonoBehaviour
         if (cameraTransform != null) cameraTransform.localPosition = originalCamLocalPos;
         if (statusText != null) statusText.text = "BURIED IN THE TEMPLE! Restarting...";
         Invoke(nameof(ReloadScene), 1.5f);
+        player.moveSpeed = 5f;
     }
 
     private void ReloadScene()
