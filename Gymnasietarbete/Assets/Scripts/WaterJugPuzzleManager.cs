@@ -34,7 +34,7 @@ public class WaterJugPuzzleManager : MonoBehaviour
     {
         if (scalePlate != null) scaleStartY = scalePlate.position.y;
         UpdateItemDescriptions();
-        SetStatus("Simon says: 'Use your jugs to place EXACTLY 4L on the scale!'");
+        SetStatus("'Use your jugs to place EXACTLY 4L on the scale!'");
     }
 
     private void Update()
@@ -216,7 +216,7 @@ public class WaterJugPuzzleManager : MonoBehaviour
         if (totalWeight == 4)
         {
             solved = true;
-            SetStatus("CLICK! Exactly 4 Liters! Simon says: 'Impressive... the door is open.'");
+            SetStatus("CLICK! Exactly 4 Liters! Impressive... the door is open.'");
             if (exitDoor != null) exitDoor.SetActive(false);
 
             Inventory inv = (InventoryUI.Instance != null && InventoryUI.Instance.inventory != null)
