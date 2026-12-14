@@ -99,6 +99,14 @@ public class CrouchScript : MonoBehaviour
         if (enhancedCrouch && !CanStandUp())
             return;
 
+        ForceStandUp();
+    }
+
+    /// <summary>Reser spelaren direkt, även om det inte finns plats ovanför (t.ex. vid respawn).</summary>
+    public void ForceStandUp()
+    {
+        if (!isCrouching) return;
+
         isCrouching = false;
 
         if (col != null)
