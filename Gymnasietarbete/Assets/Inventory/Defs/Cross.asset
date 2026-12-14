@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 396d8f5d7da91934fb04fe8c244017ad, type: 3}
+  m_Name: Cross
+  m_EditorClassIdentifier: Assembly-CSharp::Cross
+  Name: Cross
+  icon: {fileID: 6215617162843099595, guid: c2cf98837dd16ed44a82d4f9d9dc62d0, type: 3}
+  isStackable: 1
+  removeOnUse: 1
+  tooltipDescription: 
+  useButtonText: Use

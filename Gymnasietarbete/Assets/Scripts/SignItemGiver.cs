@@ -6,7 +6,7 @@ public class SignItemGiver : MonoBehaviour
 {
     [Header("Sign Dialogue")]
     [TextArea(2, 5)]
-    public string signMessage = "Simon says: 'Take these jugs, A five-gallon and a three-gallon. Fill one of the jugs with exact four gallons of water.'";
+    public string signMessage = "'Take these jugs, A five-gallon and a three-gallon. Fill one of the jugs with exact four gallons of water.'";
     public TextMeshProUGUI signTextDisplay;
     public GameObject signPanel;
 
