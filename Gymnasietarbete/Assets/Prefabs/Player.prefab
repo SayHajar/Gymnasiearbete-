@@ -357,6 +357,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 889020bca36db90448ca427b2e1cca0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Playerlife
+  respawnPoint: {fileID: 0}
+  invulnerabilityTime: 1
+  respawnDelay: 0
 --- !u!114 &5911858076649591701
 MonoBehaviour:
   m_ObjectHideFlags: 0
