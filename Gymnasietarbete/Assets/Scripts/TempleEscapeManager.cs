@@ -58,17 +58,9 @@ public class TempleEscapeManager : MonoBehaviour
         {
             originalCamLocalPos = cameraTransform.localPosition;
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
         player.moveSpeed = 5f;
         exitGate.SetActive(true);
         boulderTrigger.SetActive(true);
-=======
-
->>>>>>> parent of 7df0d22 (quality fixes)
-=======
-
->>>>>>> parent of 7df0d22 (quality fixes)
         StartCoroutine(SpawnRocksRoutine());
     }
 
