@@ -218,7 +218,7 @@ public class TicTacToeManager : MonoBehaviour
 
         if (IsBoardFull())
         {
-            EndGame("It's a draw!Try again!(Press F)", isWin: false);
+            EndGame("It's a draw! Simon says: Try again!", isWin: false);
             return;
         }
 

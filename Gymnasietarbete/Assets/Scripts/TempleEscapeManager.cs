@@ -58,9 +58,17 @@ public class TempleEscapeManager : MonoBehaviour
         {
             originalCamLocalPos = cameraTransform.localPosition;
         }
+<<<<<<< HEAD
+<<<<<<< HEAD
         player.moveSpeed = 5f;
         exitGate.SetActive(true);
         boulderTrigger.SetActive(true);
+=======
+
+>>>>>>> parent of 7df0d22 (quality fixes)
+=======
+
+>>>>>>> parent of 7df0d22 (quality fixes)
         StartCoroutine(SpawnRocksRoutine());
     }
 
@@ -126,6 +134,7 @@ public class TempleEscapeManager : MonoBehaviour
         if (cameraTransform != null) cameraTransform.localPosition = originalCamLocalPos;
         if (statusText != null) statusText.text = "BURIED IN THE TEMPLE! Restarting...";
         Invoke(nameof(ReloadScene), 1.5f);
+        player.moveSpeed = 5f;
     }
 
     private void ReloadScene()

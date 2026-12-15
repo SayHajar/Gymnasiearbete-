@@ -8,7 +8,6 @@ TagManager:
   - Danger
   - Stone
   - Bridge
-  - Exit
   layers:
   - Default
   - TransparentFX
