@@ -8,6 +8,12 @@ public class InventoryInitializer : MonoBehaviour
     {
         if (inventoryUI == null)
         {
+            // Instance sätts i InventoryUI.Awake, så den finns även om panelen stängts i Start
+            inventoryUI = InventoryUI.Instance;
+        }
+
+        if (inventoryUI == null)
+        {
             inventoryUI = FindObjectOfType<InventoryUI>();
         }
 
