@@ -27,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     private float lastGroundedTime = -999f;
     private float lastJumpPressedTime = -999f;
     private bool jumpCutUsed;
+    public GameObject helpMenu;
 
     public bool IsGrounded => isGrounded;
     public int FacingDirection { get; private set; } = 1;
@@ -79,6 +80,11 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpCutMultiplier);
             jumpCutUsed = true;
+        }
+
+        if (Input.GetKeyDown(KeyCode.H))
+        {
+            helpMenu.SetActive(!helpMenu.activeSelf);
         }
     }
 
