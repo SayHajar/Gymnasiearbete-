@@ -18,8 +18,10 @@ public class Inventory : MonoBehaviour
 
     private void Start()
     {
-        // Föremål som redan ligger i inventoryt när scenen startar ska inte "equipas"
-        // automatiskt - annars tänds t.ex. facklan direkt. OnEquip körs när man plockar upp.
+        // Saker som redan ligger i inventoryt (t.ex. facklan) ska vara "equipped"
+        foreach (var slot in slots)
+            if (slot != null && slot.item != null)
+                slot.item.OnEquip(gameObject);
     }
 
     public bool HasItem(ItemDefinition itemDef)

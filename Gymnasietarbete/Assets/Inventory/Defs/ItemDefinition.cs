@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 public abstract class ItemDefinition : ScriptableObject
 {
@@ -6,6 +7,7 @@ public abstract class ItemDefinition : ScriptableObject
     public Sprite icon;
     public bool isStackable = true;
     public bool removeOnUse = true; // consumeables
+    public bool droppable = false;
     public string tooltipDescription;
     public string useButtonText = "Use";
 

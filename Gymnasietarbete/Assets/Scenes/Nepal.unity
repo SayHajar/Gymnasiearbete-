@@ -2048,6 +2048,26 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 60, y: -12, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 33
+      m_TileSpriteIndex: 12
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
+  - first: {x: 61, y: -12, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 23
+      m_TileSpriteIndex: 13
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: 116, y: -12, z: 0}
     second:
       serializedVersion: 2
@@ -13650,7 +13670,7 @@ Tilemap:
     m_RefCount: 1
     m_Data: {fileID: 11400000, guid: fc9a306c92ee186458b7ae84c4254202, type: 2}
   - serializedVersion: 2
-    m_RefCount: 2
+    m_RefCount: 3
     m_Data: {fileID: 11400000, guid: 9354f289d9d8d194e8520d12532acaf7, type: 2}
   - serializedVersion: 2
     m_RefCount: 1
@@ -13680,7 +13700,7 @@ Tilemap:
     m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 699b79933b29dd040b8009c58af2252d, type: 2}
   - serializedVersion: 2
-    m_RefCount: 10
+    m_RefCount: 11
     m_Data: {fileID: 11400000, guid: 9114ee306cff5eb4a85cee1d9514ef9f, type: 2}
   - serializedVersion: 2
     m_RefCount: 1
@@ -13828,10 +13848,10 @@ Tilemap:
     m_RefCount: 8
     m_Data: {fileID: 1095553946, guid: cedce835dfd954544913e9fd81a8141a, type: 3}
   - serializedVersion: 2
-    m_RefCount: 10
+    m_RefCount: 11
     m_Data: {fileID: 8911637335016878193, guid: cedce835dfd954544913e9fd81a8141a, type: 3}
   - serializedVersion: 2
-    m_RefCount: 2
+    m_RefCount: 3
     m_Data: {fileID: 4295655008033109127, guid: cedce835dfd954544913e9fd81a8141a, type: 3}
   - serializedVersion: 2
     m_RefCount: 0
@@ -13979,7 +13999,7 @@ Tilemap:
     m_Data: {fileID: 1224678299}
   m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 1269
+    m_RefCount: 1271
     m_Data:
       e00: 1
       e01: 0
@@ -13999,7 +14019,7 @@ Tilemap:
       e33: 1
   m_TileColorArray:
   - serializedVersion: 2
-    m_RefCount: 1269
+    m_RefCount: 1271
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   - serializedVersion: 2
     m_RefCount: 0
@@ -15256,6 +15276,8 @@ MonoBehaviour:
   exitGate: {fileID: 1973527762}
   requiredIdolItem: {fileID: 11400000, guid: e3e95b86dce7ee94cad443109424301d, type: 2}
   player: {fileID: 698567224}
+  boulderTrigger: {fileID: 0}
+  boulder: {fileID: 0}
 --- !u!61 &152068399
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -16828,7 +16850,7 @@ PrefabInstance:
     - target: {fileID: 5911858076649591701, guid: a5aea648fb395c648971a7c95c1273ba, type: 3}
       propertyPath: col
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 698567228}
     - target: {fileID: 6692828967098900196, guid: a5aea648fb395c648971a7c95c1273ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 218.4

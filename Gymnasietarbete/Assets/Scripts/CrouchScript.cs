@@ -4,7 +4,7 @@ public class CrouchScript : MonoBehaviour
 {
     [Header("Bas")]
     [SerializeField] private float crouchHeightMultiplier = 0.5f;
-    [SerializeField] private BoxCollider2D col;
+    [SerializeField] private CapsuleCollider2D col;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header("Förbättrad crouch (aktiveras bara i scen 0)")]
@@ -21,7 +21,7 @@ public class CrouchScript : MonoBehaviour
     private void Start()
     {
         if (col == null)
-            col = GetComponent<BoxCollider2D>();
+            col = GetComponent<CapsuleCollider2D>();
 
         if (spriteRenderer == null)
             spriteRenderer = GetComponent<SpriteRenderer>();

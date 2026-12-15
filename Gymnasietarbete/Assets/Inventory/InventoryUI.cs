@@ -6,23 +6,7 @@ using UnityEngine.UI;
 
 public class InventoryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    private static InventoryUI instance;
-
-    /// <summary>
-    /// Panelen kan vara avstängd i scenen (stängd från start), så vi letar även bland
-    /// inaktiva objekt när ingen instans finns ännu.
-    /// </summary>
-    public static InventoryUI Instance
-    {
-        get
-        {
-            if (instance == null)
-                instance = FindFirstObjectByType<InventoryUI>(FindObjectsInactive.Include);
-
-            return instance;
-        }
-        private set => instance = value;
-    }
+    public static InventoryUI Instance { get; private set; }
 
     public Image itemPreviewImage;
     public TextMeshProUGUI itemName;
@@ -36,13 +20,14 @@ public class InventoryUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     private void Awake()
     {
-        if (instance != null && instance != this)
+        if (Instance != null && Instance != this)
         {
             Destroy(this);
-            return;
         }
-
-        instance = this;
+        else
+        {
+            Instance = this;
+        }
     }
 
     private void Start()
