@@ -47,7 +47,7 @@ public class Playerlife : MonoBehaviour
     // Om ett Danger-objekt är en trigger istället för en vanlig collider
     private void OnTriggerEnter2D(Collider2D other)
     {
-            TryRespawn(other.gameObject);
+        TryRespawn(other.gameObject);
     }
 
     private void TryRespawn(GameObject other)
