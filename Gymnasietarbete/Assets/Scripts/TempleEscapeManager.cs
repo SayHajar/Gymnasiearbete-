@@ -29,6 +29,8 @@ public class TempleEscapeManager : MonoBehaviour
     private bool escaped = false;
     private Vector3 originalCamLocalPos;
     public PlayerMovement player;
+    public GameObject boulderTrigger;
+    public TextMeshProUGUI helpText;
 
     private void Start()
     {
@@ -58,6 +60,7 @@ public class TempleEscapeManager : MonoBehaviour
         }
         player.moveSpeed = 5f;
         exitGate.SetActive(true);
+        boulderTrigger.SetActive(true);
         StartCoroutine(SpawnRocksRoutine());
     }
 

@@ -16,5 +16,5 @@ MonoBehaviour:
   icon: {fileID: 6215617162843099595, guid: c2cf98837dd16ed44a82d4f9d9dc62d0, type: 3}
   isStackable: 1
   removeOnUse: 1
-  tooltipDescription: 
+  tooltipDescription: The Legendary Cross of Coronado
   useButtonText: Use
