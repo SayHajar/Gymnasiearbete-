@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Hanterar spelarens respawn. Kollision med objekt som har taggen "Danger"
@@ -23,9 +24,11 @@ public class Playerlife : MonoBehaviour
 
     private float invulnerableUntil;
     private bool isRespawning;
+    public GameObject deathMenu;
 
     private void Awake()
     {
+        Time.timeScale = 1f;
         rb = GetComponent<Rigidbody2D>();
         crouch = GetComponent<CrouchScript>();
 
@@ -56,7 +59,9 @@ public class Playerlife : MonoBehaviour
         if (Time.time < invulnerableUntil) return;
         if (other == null || !other.CompareTag("Danger")) return;
 
-        Respawn();
+        deathMenu.SetActive(true);
+        Time.timeScale = 0f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     /// <summary>Flyttar spelaren till respawn-punkten och nollställer rörelsen.</summary>
